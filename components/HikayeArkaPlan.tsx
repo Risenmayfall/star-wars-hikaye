@@ -1,0 +1,59 @@
+import { useEffect, useRef } from 'react';
+import { Animated, Platform, StyleSheet, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import IsinKiliciCarpismasi from './IsinKiliciCarpismasi';
+import { sahneGorselleri } from '../src/data/sahneGorselleri';
+import type { Bolum } from '../src/data/hikayeler';
+import { colors } from '../constants/theme';
+
+type Props = { icerikId: string; bolumler: Bolum[]; aktif: number }; // aktif -1: henüz bölümlere gelinmedi
+
+// Üst bileşen bunu key={icerik.id} ile çağırmalı: içerik değişince yeniden kurulur
+export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
+  const native = Platform.OS !== 'web';
+  const gorunen = Math.max(0, aktif);
+  const opakliklar = useRef(bolumler.map((_, i) => new Animated.Value(i === 0 ? 1 : 0))).current;
+
+  useEffect(() => {
+    bolumler.forEach((_, i) => {
+      Animated.timing(opakliklar[i], {
+        toValue: i === gorunen ? 1 : 0,
+        duration: 900,
+        useNativeDriver: native,
+      }).start();
+    });
+  }, [gorunen]);
+
+  const efektAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'isinKilici';
+
+  return (
+    <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.space }]} pointerEvents="none">
+      {bolumler.map((b, i) => {
+        const gorsel = sahneGorselleri[`${icerikId}/${b.id}`];
+        return (
+          <Animated.View key={b.id} style={[StyleSheet.absoluteFill, { opacity: opakliklar[i] }]}>
+            {gorsel ? (
+              <Animated.Image source={gorsel} accessible={false} style={stil.gorsel} />
+            ) : (
+              <LinearGradient colors={[b.renk, colors.space]} style={StyleSheet.absoluteFill} />
+            )}
+          </Animated.View>
+        );
+      })}
+
+      {/* yazıların okunması için karartma */}
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(4,6,12,0.5)' }]} />
+      <LinearGradient
+        colors={['rgba(4,6,12,0.15)', 'rgba(4,6,12,0.95)']}
+        locations={[0.2, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <IsinKiliciCarpismasi aktif={efektAcik} />
+    </View>
+  );
+}
+
+const stil = StyleSheet.create({
+  gorsel: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%', resizeMode: 'cover' },
+});
