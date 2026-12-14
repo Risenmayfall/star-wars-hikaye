@@ -35,6 +35,7 @@ export default function RootLayout() {
         <Tabs.Screen name="diziler" />
         <Tabs.Screen name="haberler" />
         <Tabs.Screen name="listem" />
+        <Tabs.Screen name="icerik/[id]" options={{ href: null }} />
       </Tabs>
     </HyperspaceProvider>
   );
