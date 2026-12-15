@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram';
 
 export type Bolum = {
   id: string;
@@ -22,7 +22,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'obi-wan',
       baslik: 'Eski Bir Jedi',
       renk: '#2a3347',
-      efekt: 'yok',
+      efekt: 'leiaHologram',
       metin:
         'Luke, R2-D2’nin içindeki mesajı izler ve yaşlı Ben Kenobi’yle tanışır. Bu kişi aslında Jedi ustası Obi-Wan Kenobi’dir. Obi-Wan ona babasının ışın kılıcını verir ve Güç’ten söz eder. Çiftliğine dönen Luke, yaşadığı yerin yok edildiğini görür ve Obi-Wan’la gitmeye karar verir. Mos Eisley’de ödül avcısı Han Solo ve Chewbacca’nın gemisi Millennium Falcon’u kiralarlar.',
     },

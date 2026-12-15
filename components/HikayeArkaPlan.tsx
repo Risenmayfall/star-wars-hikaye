@@ -3,6 +3,7 @@ import { Animated, Platform, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import IsinKiliciCarpismasi from './IsinKiliciCarpismasi';
 import IkiGunesAnimasyonu from './IkiGunesAnimasyonu';
+import LeiaHologramAnimasyonu from './LeiaHologramAnimasyonu';
 import { sahneGorselleri } from '../src/data/sahneGorselleri';
 import type { Bolum } from '../src/data/hikayeler';
 import { colors } from '../constants/theme';
@@ -27,6 +28,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
 
   const efektAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'isinKilici';
   const gunesAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'ikiGunes';
+  const hologramAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'leiaHologram';
 
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.space }]} pointerEvents="none">
@@ -53,6 +55,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
 
       <IsinKiliciCarpismasi aktif={efektAcik} />
       <IkiGunesAnimasyonu aktif={gunesAcik} />
+      <LeiaHologramAnimasyonu aktif={hologramAcik} />
     </View>
   );
 }
