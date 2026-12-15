@@ -4,6 +4,7 @@ import Svg, { Circle, Defs, Ellipse, LinearGradient as SvgGradyan, Path, RadialG
 import { LinearGradient } from 'expo-linear-gradient';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import LeiaFigur from './LeiaFigur';
+import HologramCihazi from './HologramCihazi';
 
 const D = 5500; // toplam süre (ms)
 const ADIM = 40; // örnekleme aralığı
@@ -163,41 +164,6 @@ const kok = (p: any): any => ({
   transform: [{ translateX: p.x }, { translateY: p.y }, { rotate: p.r }],
 });
 
-// Küçük projeksiyon cihazı
-function Cihaz({ w, h }: { w: number; h: number }) {
-  return (
-    <Svg width={w} height={h} viewBox="0 0 120 90">
-      <Defs>
-        <SvgGradyan id="metal" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#9aa6b8" />
-          <Stop offset="0.35" stopColor="#d9e0ea" />
-          <Stop offset="0.6" stopColor="#7b8698" />
-          <Stop offset="1" stopColor="#2a303c" />
-        </SvgGradyan>
-        <RadialGradient id="itki" cx="50%" cy="50%" r="50%">
-          <Stop offset="0" stopColor="#7fe3ff" stopOpacity="0.9" />
-          <Stop offset="1" stopColor="#7fe3ff" stopOpacity="0" />
-        </RadialGradient>
-      </Defs>
-      <Ellipse cx={60} cy={84} rx={28} ry={6} fill="url(#itki)" />
-      <Rect x={24} y={68} width={72} height={12} rx={6} fill="#1d222c" stroke="#0a0d14" />
-      <Rect x={30} y={72} width={60} height={2} fill="#4fd0ff" opacity={0.8} />
-      <Rect x={10} y={30} width={100} height={42} rx={16} fill="url(#metal)" stroke="#0a0d14" strokeWidth={1.5} />
-      <Rect x={26} y={34} width={2} height={34} fill="#0a0d14" opacity={0.35} />
-      <Rect x={92} y={34} width={2} height={34} fill="#0a0d14" opacity={0.35} />
-      <Rect x={44} y={44} width={32} height={14} rx={3} fill="#1b2230" />
-      <Circle cx={52} cy={51} r={2.5} fill="#4fd0ff" />
-      <Circle cx={60} cy={51} r={2.5} fill="#ff4d5e" />
-      <Circle cx={68} cy={51} r={2.5} fill="#ffd54a" />
-      <Path d="M30 32 C30 6 90 6 90 32 Z" fill="url(#metal)" stroke="#0a0d14" strokeWidth={1.5} />
-      <Ellipse cx={60} cy={18} rx={19} ry={6} fill="#0c1b26" stroke="#9fb4c8" strokeWidth={1.5} />
-      <Ellipse cx={60} cy={18} rx={11} ry={3.4} fill="#7fe3ff" />
-      <Rect x={96} y={14} width={2} height={18} fill="#9fb4c8" />
-      <Circle cx={97} cy={13} r={2.5} fill="#ff4d5e" />
-    </Svg>
-  );
-}
-
 export default function LeiaHologramAnimasyonu({ aktif }: { aktif: boolean }) {
   const { width: W, height: H } = useWindowDimensions();
   const azalt = useReducedMotion();
@@ -227,7 +193,7 @@ export default function LeiaHologramAnimasyonu({ aktif }: { aktif: boolean }) {
   }, [aktif, azalt]);
 
   const { HH, HW, DW, DH, LY, konuH, konuW } = s;
-  const MW = HW * 0.12;
+  const MW = HW * 0.06;
   const MH = MW * 0.64;
 
   return (
@@ -350,7 +316,7 @@ export default function LeiaHologramAnimasyonu({ aktif }: { aktif: boolean }) {
 
         {/* cihaz */}
         <View style={{ position: 'absolute', left: -DW / 2, top: -DH / 2, width: DW, height: DH }}>
-          <Cihaz w={DW} h={DH} />
+            <HologramCihazi w={DW} h={DH} />
         </View>
 
         {/* merceğin parıltısı */}
