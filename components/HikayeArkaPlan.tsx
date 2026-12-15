@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Animated, Platform, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import IsinKiliciCarpismasi from './IsinKiliciCarpismasi';
+import IkiGunesAnimasyonu from './IkiGunesAnimasyonu';
 import { sahneGorselleri } from '../src/data/sahneGorselleri';
 import type { Bolum } from '../src/data/hikayeler';
 import { colors } from '../constants/theme';
@@ -25,6 +26,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
   }, [gorunen]);
 
   const efektAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'isinKilici';
+  const gunesAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'ikiGunes';
 
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.space }]} pointerEvents="none">
@@ -50,6 +52,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
       />
 
       <IsinKiliciCarpismasi aktif={efektAcik} />
+      <IkiGunesAnimasyonu aktif={gunesAcik} />
     </View>
   );
 }

@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes';
 
 export type Bolum = {
   id: string;
@@ -14,7 +14,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'tatooine',
       baslik: 'Çölün Çocuğu',
       renk: '#4a3418',
-      efekt: 'yok',
+      efekt: 'ikiGunes',
       metin:
         'Tatooine’de çift güneşin altında nem çiftliğinde sıkılan genç Luke Skywalker, galaksideki savaştan çok uzakta olduğunu sanır. Oysa İmparatorluk, Prenses Leia’nın taşıdığı gizli planların peşindedir. Leia yakalanmadan önce planları droid R2-D2’nin belleğine saklar ve onu Tatooine’e gönderir.',
     },
