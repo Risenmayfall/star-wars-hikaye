@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan';
 
 export type Bolum = {
   id: string;
@@ -30,7 +30,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'olum-yildizi',
       baslik: 'Ölüm Yıldızı',
       renk: '#243044',
-      efekt: 'yok',
+      efekt: 'alderaan',
       metin:
         'İmparatorluk, Alderaan gezegenini dev silahı Ölüm Yıldızı ile yok eder. Falcon, gezegenin enkazına vardığında bu uzay istasyonunun çekim ışınına yakalanır. Luke, Han ve Chewbacca, Leia’yı kurtarmak için istasyonun içine sızar. Kaçışın tek yolu çekim ışınını kapatmaktır ve bu görevi Obi-Wan üstlenir.',
     },
