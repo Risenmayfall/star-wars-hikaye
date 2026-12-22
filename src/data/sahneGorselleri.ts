@@ -6,6 +6,11 @@ export const sahneGorselleri: Record<string, ImageSourcePropType> = {
   'a-new-hope/tatooine': require('../../assets/images/scenes/a-new-hope-luke.jpg'),
   'a-new-hope/obi-wan': require('../../assets/images/scenes/a-new-hope-obi-wan-luke.webp'),
   'a-new-hope/olum-yildizi': require('../../assets/images/scenes/a-new-hope-alderaan.webp'),
-   'a-new-hope/obi-wan-vader': require('../../assets/images/scenes/a-new-hope-obi-wan-vader.jpg'),
+  'a-new-hope/obi-wan-vader': require('../../assets/images/scenes/a-new-hope-obi-wan-vader.jpg'),
   'a-new-hope/yavin': require('../../assets/images/scenes/a-new-hope-yavin.jpg'),
+  'empire-strikes-back/hoth-us': require('../../assets/images/scenes/empire-hoth-us.webp'),
+  'empire-strikes-back/hoth-savasi': require('../../assets/images/scenes/empire-hoth-savasi.webp'),
+  'empire-strikes-back/dagobah': require('../../assets/images/scenes/empire-dagobah.webp'),
+  'empire-strikes-back/bulut-sehri': require('../../assets/images/scenes/empire-bulut-sehri.webp'),
+  'empire-strikes-back/luke-vader': require('../../assets/images/scenes/empire-luke-vader.webp'),
 };
