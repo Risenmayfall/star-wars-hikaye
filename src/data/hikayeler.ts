@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar';
 
 export type Bolum = {
   id: string;
@@ -56,7 +56,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'hoth-us',
       baslik: 'Buzun Altındaki Üs',
       renk: '#2a3a4f',
-      efekt: 'yok',
+      efekt: 'hothKar',
       metin:
         'Yavin’deki yenilgiden sonra İmparatorluk, isyancıların peşini bırakmaz. İsyancılar buz gezegeni Hoth’ta gizli bir üs kurmuştur. Devriyedeki Luke, bir wampa tarafından yakalanır. Han Solo, donarak ölmesine ramak kala onu karlı bir fırtınada bulur ve sığınağa götürür. Aynı sırada Darth Vader’ın gönderdiği sondalar gezegene iner, üssün yeri artık bilinmektedir.',
     },
