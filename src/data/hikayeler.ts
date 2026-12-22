@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama';
 
 export type Bolum = {
   id: string;
@@ -46,9 +46,51 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'yavin',
       baslik: 'Yavin Savaşı',
       renk: '#14284a',
-      efekt: 'yok',
+      efekt: 'olumYildiziPatlama',
       metin:
         'İsyancılar, planları Yavin 4 üssüne ulaştırır. Planlar, Ölüm Yıldızı’nın tek bir zayıf noktası olduğunu gösterir. X-wing filosu saldırıya geçer. Luke, hedef bilgisayarını kapatıp Güç’e güvenir. Han Solo son anda geri dönüp Vader’ı savurur, Luke de nişan alıp atışı yapar ve Ölüm Yıldızı patlar.',
+    },
+  ],
+    'empire-strikes-back': [
+    {
+      id: 'hoth-us',
+      baslik: 'Buzun Altındaki Üs',
+      renk: '#2a3a4f',
+      efekt: 'yok',
+      metin:
+        'Yavin’deki yenilgiden sonra İmparatorluk, isyancıların peşini bırakmaz. İsyancılar buz gezegeni Hoth’ta gizli bir üs kurmuştur. Devriyedeki Luke, bir wampa tarafından yakalanır. Han Solo, donarak ölmesine ramak kala onu karlı bir fırtınada bulur ve sığınağa götürür. Aynı sırada Darth Vader’ın gönderdiği sondalar gezegene iner, üssün yeri artık bilinmektedir.',
+    },
+    {
+      id: 'hoth-savasi',
+      baslik: 'Hoth Savaşı',
+      renk: '#3d4a5c',
+      efekt: 'yok',
+      metin:
+        'Vader, devasa AT-AT yürüyücüleriyle üssün üzerine yürür. İsyancılar, snowspeeder’larıyla bu çelik devlere kablolarla dolanıp onları devirmeye çalışır. Savaş kaybedilir ama üs boşaltılır. Luke, X-wing’iyle Dagobah’a gider, Han ve Leia ise Millennium Falcon’la kaçar.',
+    },
+    {
+      id: 'dagobah',
+      baslik: 'Yoda’nın Eğitimi',
+      renk: '#1f3a2a',
+      efekt: 'yok',
+      metin:
+        'Dagobah’ın sisli bataklığında Luke, küçük ve tuhaf bir yaratıkla karşılaşır. Bu kişi, yüzyıllardır yaşayan Jedi Ustası Yoda’dır. Yoda önce tereddüt eder, sonra Luke’un eğitimini kabul eder ve ona Güç’ün gerçek anlamını öğretir. Luke, bir mağarada kendi korkularıyla yüzleşir. Arkadaşlarının tehlikede olduğunu görünce eğitimi yarıda bırakıp onların yardımına gider.',
+    },
+    {
+      id: 'bulut-sehri',
+      baslik: 'Bulut Şehri',
+      renk: '#5a3a2a',
+      efekt: 'yok',
+      metin:
+        'Falcon, imparatorluk filosundan kaçarken eski dostu Lando’nun yönettiği Bulut Şehri’ne sığınır. Ancak Vader, şehre önceden gelmiştir ve Lando’yu anlaşmaya zorlamıştır. Han, Leia ve Chewbacca tuzağa düşer. Vader, Luke’u yakalamak için Han’ı karbonit içinde dondurmaya karar verir. Leia ona duygularını söyler ve Han donar. Boba Fett onu Jabba’ya teslim etmek üzere götürür.',
+    },
+    {
+      id: 'luke-vader',
+      baslik: 'Luke ve Vader',
+      renk: '#3a1a2a',
+      efekt: 'isinKilici',
+      metin:
+        'Luke, arkadaşlarını kurtarmak için Bulut Şehri’ne gelir ve Vader’la ışın kılıcı düellosuna girer. Düello sırasında Luke’un eli kesilir. Vader, ona gerçeği açıklar: Luke’un babası, kendisidir. Vader ona birlikte yönetmeyi teklif eder. Luke bunu reddedip kendini boşluğa bırakır, Lando ve Leia onu son anda kurtarır.',
     },
   ],
 };
