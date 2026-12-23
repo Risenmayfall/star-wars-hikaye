@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah';
 
 export type Bolum = {
   id: string;
@@ -72,7 +72,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'dagobah',
       baslik: 'Yoda’nın Eğitimi',
       renk: '#1f3a2a',
-      efekt: 'yok',
+      efekt: 'dagobah',
       metin:
         'Dagobah’ın sisli bataklığında Luke, küçük ve tuhaf bir yaratıkla karşılaşır. Bu kişi, yüzyıllardır yaşayan Jedi Ustası Yoda’dır. Yoda önce tereddüt eder, sonra Luke’un eğitimini kabul eder ve ona Güç’ün gerçek anlamını öğretir. Luke, bir mağarada kendi korkularıyla yüzleşir. Arkadaşlarının tehlikede olduğunu görünce eğitimi yarıda bırakıp onların yardımına gider.',
     },
