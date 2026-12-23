@@ -164,29 +164,34 @@ function kurSahne(W: number, H: number, t: Animated.Value) {
   });
 
   // Gemiler
-  const fw = Math.min(aw * 0.26, H * 0.26, 300);
+    const fw = Math.min(aw * 0.22, H * 0.24, 280);
   const fh = fw * 0.9;
   const xw = fw * 0.9;
   const xh = (xw * 200) / 220;
-  const F = { x: ax0 + aw * 0.4, y: H * 0.84 };
-  const X = { x: ax0 + aw * 0.14, y: H * 0.88 };
-  const F0 = { x: F.x, y: F.y, s: 1, r: -28 };
-  const X0 = { x: X.x, y: X.y, s: 1, r: -20 };
+  // Gemiler sahnenin sol tarafında ve birbirinden ayrı: X-wing solda ve aşağıda, Falcon sağında ve yukarıda
+  const Xx = Math.max(ax0 + aw * 0.07, xw * 0.6);
+  const Fx = Math.max(ax0 + aw * 0.34, Xx + (xw + fw) * 0.5 + fw * 0.2); // aralarında en az fw*0.2 boşluk
+  const F = { x: Fx, y: H * 0.72 };
+  const X = { x: Xx, y: H * 0.8 };
+  const F0 = { x: F.x, y: F.y, s: 1, r: 28 };
+  const X0 = { x: X.x, y: X.y, s: 1, r: 20 };
+  const solF = F.x + fw; // Falcon'dan ekranın sol kenarının ötesine mesafe
+  const solX = X.x + xw; // X-wing için aynısı
   const kfF: Kare[] = [
     { ms: 0, ...F0, e: dogru },
     { ms: FALCON0, ...F0, e: dogru },
-    { ms: 3900, x: F.x + aw * 0.01, y: F.y - H * 0.16, s: 0.95, r: -36, e: yumusat },
-    { ms: 4700, x: F.x + aw * 0.2, y: F.y - H * 0.4, s: 0.6, r: -50, e: kare },
-    { ms: 5600, x: F.x + aw * 0.52, y: F.y - H * 0.78, s: 0.14, r: -58, e: dogru },
-    { ms: 6000, x: F.x + aw * 0.62, y: F.y - H * 0.9, s: 0.08, r: -60, e: dogru },
+    { ms: 3900, x: F.x - solF * 0.03, y: F.y - H * 0.14, s: 0.95, r: 36, e: yumusat },
+    { ms: 4700, x: F.x - solF * 0.3, y: F.y - H * 0.38, s: 0.6, r: 50, e: kare },
+    { ms: 5600, x: F.x - solF * 0.78, y: F.y - H * 0.7, s: 0.14, r: 58, e: dogru },
+    { ms: 6000, x: F.x - solF * 0.95, y: F.y - H * 0.82, s: 0.08, r: 60, e: dogru },
   ];
   const kfX: Kare[] = [
     { ms: 0, ...X0, e: dogru },
     { ms: XWING0, ...X0, e: dogru },
-    { ms: 4300, x: X.x + aw * 0.01, y: X.y - H * 0.15, s: 0.95, r: -30, e: yumusat },
-    { ms: 5100, x: X.x + aw * 0.22, y: X.y - H * 0.45, s: 0.55, r: -46, e: kare },
-    { ms: 5900, x: X.x + aw * 0.6, y: X.y - H * 0.88, s: 0.1, r: -56, e: dogru },
-    { ms: 6200, x: X.x + aw * 0.68, y: X.y - H * 0.95, s: 0.06, r: -58, e: dogru },
+    { ms: 4300, x: X.x - solX * 0.03, y: X.y - H * 0.13, s: 0.95, r: 30, e: yumusat },
+    { ms: 5100, x: X.x - solX * 0.3, y: X.y - H * 0.38, s: 0.55, r: 46, e: kare },
+    { ms: 5900, x: X.x - solX * 0.8, y: X.y - H * 0.78, s: 0.1, r: 56, e: dogru },
+    { ms: 6200, x: X.x - solX * 0.95, y: X.y - H * 0.86, s: 0.06, r: 58, e: dogru },
   ];
   const gemi = (kf: Kare[], baslangic: number, kaybol: number) => {
     const thr = ornek((ms) =>
@@ -310,7 +315,7 @@ function UcanGemi({ g, w, h, motorlar, children }: UcanProps) {
     <Animated.View
       style={{
         position: 'absolute', left: 0, top: 0, width: 0, height: 0, opacity: g.op,
-        transform: [{ translateX: g.x }, { translateY: g.y }, { rotate: g.r }, { scale: g.s }],
+        transform: [{ translateX: g.x }, { translateY: g.y }, { rotate: g.r }, { scale: g.s }, { scaleX: -1 }],
       }}
     >
       <Animated.View
