@@ -164,15 +164,15 @@ function kurSahne(W: number, H: number, t: Animated.Value) {
   });
 
   // Gemiler
-    const fw = Math.min(aw * 0.22, H * 0.24, 280);
+    // Gemiler ekranın sol-orta bölgesinde ve birbirinden ayrı: AT-AT'ler sağ yarıda kaldığı için üst üste binmezler
+  const fw = Math.min(W * 0.14, H * 0.24, 260);
   const fh = fw * 0.9;
   const xw = fw * 0.9;
   const xh = (xw * 200) / 220;
-  // Gemiler sahnenin sol tarafında ve birbirinden ayrı: X-wing solda ve aşağıda, Falcon sağında ve yukarıda
-  const Xx = Math.max(ax0 + aw * 0.07, xw * 0.6);
-  const Fx = Math.max(ax0 + aw * 0.34, Xx + (xw + fw) * 0.5 + fw * 0.2); // aralarında en az fw*0.2 boşluk
-  const F = { x: Fx, y: H * 0.72 };
-  const X = { x: Xx, y: H * 0.8 };
+  const Xx = Math.max(W * 0.1, xw * 0.7);
+  const Fx = Xx + (xw + fw) * 0.5 + fw * 0.35; // aralarında en az fw*0.35 boşluk
+  const F = { x: Fx, y: H * 0.58 };
+  const X = { x: Xx, y: H * 0.7 };
   const F0 = { x: F.x, y: F.y, s: 1, r: 28 };
   const X0 = { x: X.x, y: X.y, s: 1, r: 20 };
   const solF = F.x + fw; // Falcon'dan ekranın sol kenarının ötesine mesafe
