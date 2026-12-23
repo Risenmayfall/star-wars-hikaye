@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useCallback, useContext, useMemo, useRef } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { colors } from '../constants/theme';
@@ -15,11 +15,12 @@ const cizgiler = Array.from({ length: 36 }, (_, i) => ({
   mavi: i % 3 === 0,
 }));
 
+const NATIVE = Platform.OS !== 'web';
+
 export function HyperspaceProvider({ children }: { children: ReactNode }) {
   const azalt = useReducedMotion();
-  const ilerleme = useRef(new Animated.Value(0)).current;
+  const [ilerleme] = useState(() => new Animated.Value(0));
   const mesgul = useRef(false);
-  const native = Platform.OS !== 'web';
 
   // Önce ekran hiperuzaya girer, tepe noktasında sayfa değişir, sonra ekran açılır
   const gec = useCallback(
@@ -30,17 +31,17 @@ export function HyperspaceProvider({ children }: { children: ReactNode }) {
       }
       mesgul.current = true;
       Animated.timing(ilerleme, {
-        toValue: 1, duration: 380, easing: Easing.in(Easing.cubic), useNativeDriver: native,
+        toValue: 1, duration: 380, easing: Easing.in(Easing.cubic), useNativeDriver: NATIVE,
       }).start(() => {
         hedef();
         Animated.timing(ilerleme, {
-          toValue: 0, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: native,
+          toValue: 0, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: NATIVE,
         }).start(() => {
           mesgul.current = false;
         });
       });
     },
-    [azalt]
+    [azalt, ilerleme]
   );
 
   const deger = useMemo(() => ({ gec }), [gec]);
@@ -84,5 +85,5 @@ export function HyperspaceProvider({ children }: { children: ReactNode }) {
 }
 
 const stil = StyleSheet.create({
-  merkez: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
+  merkez: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
 });

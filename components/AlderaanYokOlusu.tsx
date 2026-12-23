@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient as SvgGradyan, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -226,34 +226,35 @@ const sabitKok = (x: number, y: number, aci?: string): any => ({
   transform: [{ translateX: x }, { translateY: y }, ...(aci ? [{ rotate: aci }] : [])],
 });
 
+const NATIVE = Platform.OS !== 'web';
+
 export default function AlderaanYokOlusu({ aktif }: { aktif: boolean }) {
   const { width: W, height: H } = useWindowDimensions();
   const azalt = useReducedMotion();
-  const native = Platform.OS !== 'web';
-  const t = useRef(new Animated.Value(0)).current;
-  const gorun = useRef(new Animated.Value(0)).current;
+  const [t] = useState(() => new Animated.Value(0));
+  const [gorun] = useState(() => new Animated.Value(0));
 
-  const s = useMemo(() => kurSahne(W, H, t), [W, H]);
-  const opaklik = useMemo(() => Animated.multiply(gorun, s.sonuk), [s]);
+  const s = useMemo(() => kurSahne(W, H, t), [W, H, t]);
+  const opaklik = useMemo(() => Animated.multiply(gorun, s.sonuk), [gorun, s]);
 
   // Bölüm aktif olunca bir kez oynar; çıkıp yeniden girilirse baştan oynar
   useEffect(() => {
     if (!aktif) {
-      Animated.timing(gorun, { toValue: 0, duration: 300, useNativeDriver: native }).start(({ finished }) => {
+      Animated.timing(gorun, { toValue: 0, duration: 300, useNativeDriver: NATIVE }).start(({ finished }) => {
         if (finished) t.setValue(0);
       });
       return undefined;
     }
     t.setValue(0);
-    Animated.timing(gorun, { toValue: 1, duration: 200, useNativeDriver: native }).start();
+    Animated.timing(gorun, { toValue: 1, duration: 200, useNativeDriver: NATIVE }).start();
     if (azalt) {
       t.setValue(2920 / D); // hareket istemeyen kullanıcıya durağan kare: ışın gezegene değmiş
       return undefined;
     }
-    const anim = Animated.timing(t, { toValue: 1, duration: D, easing: Easing.linear, useNativeDriver: native });
+    const anim = Animated.timing(t, { toValue: 1, duration: D, easing: Easing.linear, useNativeDriver: NATIVE });
     anim.start();
     return () => anim.stop();
-  }, [aktif, azalt]);
+  }, [aktif, azalt, gorun, t]);
 
   const psz = s.R * 2.4; // gezegen çiziminin kutusu (atmosfer dahil)
     // ışının vurduğu nokta: gezegen merkezinden Ölüm Yıldızı yönüne, yarıçap kadar

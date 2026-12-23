@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Platform, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import ShipScene from '../../components/ShipScene';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -10,14 +10,14 @@ export default function Index() {
   const baslikBoyu = Math.min(96, width * 0.11);
 
   const azalt = useReducedMotion();
-  const gorun = useRef(new Animated.Value(0)).current;
+  const [gorun] = useState(() => new Animated.Value(0));
   useEffect(() => {
     if (azalt) return gorun.setValue(1);
     Animated.timing(gorun, {
       toValue: 1, duration: 1800, delay: 700,
       useNativeDriver: Platform.OS !== 'web',
     }).start();
-  }, [azalt]);
+  }, [azalt, gorun]);
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.space }}>
@@ -41,7 +41,7 @@ export default function Index() {
 
 const stil = StyleSheet.create({
   baslikAlani: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: space.l,

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Platform, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import IsinKiliciCarpismasi from './IsinKiliciCarpismasi';
@@ -13,21 +13,22 @@ import HothKarAnimasyonu from './HothKarAnimasyonu';
 
 type Props = { icerikId: string; bolumler: Bolum[]; aktif: number }; // aktif -1: henüz bölümlere gelinmedi
 
+const NATIVE = Platform.OS !== 'web';
+
 // Üst bileşen bunu key={icerik.id} ile çağırmalı: içerik değişince yeniden kurulur
 export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
-  const native = Platform.OS !== 'web';
   const gorunen = Math.max(0, aktif);
-  const opakliklar = useRef(bolumler.map((_, i) => new Animated.Value(i === 0 ? 1 : 0))).current;
+  const [opakliklar] = useState(() => bolumler.map((_, i) => new Animated.Value(i === 0 ? 1 : 0)));
 
   useEffect(() => {
     bolumler.forEach((_, i) => {
       Animated.timing(opakliklar[i], {
         toValue: i === gorunen ? 1 : 0,
         duration: 900,
-        useNativeDriver: native,
+        useNativeDriver: NATIVE,
       }).start();
     });
-  }, [gorunen]);
+  }, [gorunen, bolumler, opakliklar]);
 
   const efektAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'isinKilici';
   const gunesAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'ikiGunes';
@@ -69,5 +70,5 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
 }
 
 const stil = StyleSheet.create({
-  gorsel: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%', resizeMode: 'cover' },
+  gorsel: { ...StyleSheet.absoluteFill, width: '100%', height: '100%', resizeMode: 'cover' },
 });

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, LinearGradient as SvgGradyan, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -164,33 +164,34 @@ const kok = (p: any): any => ({
   transform: [{ translateX: p.x }, { translateY: p.y }, { rotate: p.r }],
 });
 
+const NATIVE = Platform.OS !== 'web';
+
 export default function LeiaHologramAnimasyonu({ aktif }: { aktif: boolean }) {
   const { width: W, height: H } = useWindowDimensions();
   const azalt = useReducedMotion();
-  const native = Platform.OS !== 'web';
-  const t = useRef(new Animated.Value(0)).current;
-  const gorun = useRef(new Animated.Value(0)).current;
+  const [t] = useState(() => new Animated.Value(0));
+  const [gorun] = useState(() => new Animated.Value(0));
 
-  const s = useMemo(() => kurSahne(W, H, t), [W, H]);
+  const s = useMemo(() => kurSahne(W, H, t), [W, H, t]);
 
   // Bölüm aktif olunca bir kez oynar; çıkıp yeniden girilirse baştan oynar
   useEffect(() => {
     if (!aktif) {
-      Animated.timing(gorun, { toValue: 0, duration: 300, useNativeDriver: native }).start(({ finished }) => {
+      Animated.timing(gorun, { toValue: 0, duration: 300, useNativeDriver: NATIVE }).start(({ finished }) => {
         if (finished) t.setValue(0);
       });
       return undefined;
     }
     t.setValue(0);
-    Animated.timing(gorun, { toValue: 1, duration: 200, useNativeDriver: native }).start();
+    Animated.timing(gorun, { toValue: 1, duration: 200, useNativeDriver: NATIVE }).start();
     if (azalt) {
       t.setValue(3000 / D); // hareket istemeyen kullanıcıya durağan kare: hologram konuşma anında
       return undefined;
     }
-    const anim = Animated.timing(t, { toValue: 1, duration: D, easing: Easing.linear, useNativeDriver: native });
+    const anim = Animated.timing(t, { toValue: 1, duration: D, easing: Easing.linear, useNativeDriver: NATIVE });
     anim.start();
     return () => anim.stop();
-  }, [aktif, azalt]);
+  }, [aktif, azalt, gorun, t]);
 
   const { HH, HW, DW, DH, LY, konuH, konuW } = s;
   const MW = HW * 0.06;
