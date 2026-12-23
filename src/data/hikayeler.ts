@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas';
 
 export type Bolum = {
   id: string;
@@ -64,7 +64,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'hoth-savasi',
       baslik: 'Hoth Savaşı',
       renk: '#3d4a5c',
-      efekt: 'yok',
+      efekt: 'hothSavas',
       metin:
         'Vader, devasa AT-AT yürüyücüleriyle üssün üzerine yürür. İsyancılar, snowspeeder’larıyla bu çelik devlere kablolarla dolanıp onları devirmeye çalışır. Savaş kaybedilir ama üs boşaltılır. Luke, X-wing’iyle Dagobah’a gider, Han ve Leia ise Millennium Falcon’la kaçar.',
     },

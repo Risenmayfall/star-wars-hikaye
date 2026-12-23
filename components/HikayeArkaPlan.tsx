@@ -10,6 +10,7 @@ import { colors } from '../constants/theme';
 import AlderaanYokOlusu from './AlderaanYokOlusu';
 import OlumYildiziPatlamasi from './OlumYildiziPatlamasi';
 import HothKarAnimasyonu from './HothKarAnimasyonu';
+import HothSavasAnimasyonu from './HothSavasAnimasyonu';
 
 type Props = { icerikId: string; bolumler: Bolum[]; aktif: number }; // aktif -1: henüz bölümlere gelinmedi
 
@@ -36,6 +37,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
   const alderaanAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'alderaan';
   const olumYildiziAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'olumYildiziPatlama';
   const hothKarAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'hothKar';
+  const hothSavasAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'hothSavas';
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.space }]} pointerEvents="none">
       {bolumler.map((b, i) => {
@@ -65,6 +67,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
       <AlderaanYokOlusu aktif={alderaanAcik} />
       <OlumYildiziPatlamasi aktif={olumYildiziAcik} />
       <HothKarAnimasyonu aktif={hothKarAcik} />
+      <HothSavasAnimasyonu aktif={hothSavasAcik} />
     </View>
   );
 }
