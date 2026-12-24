@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit';
 
 export type Bolum = {
   id: string;
@@ -80,7 +80,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'bulut-sehri',
       baslik: 'Bulut Şehri',
       renk: '#5a3a2a',
-      efekt: 'yok',
+      efekt: 'karbonit',
       metin:
         'Falcon, imparatorluk filosundan kaçarken eski dostu Lando’nun yönettiği Bulut Şehri’ne sığınır. Ancak Vader, şehre önceden gelmiştir ve Lando’yu anlaşmaya zorlamıştır. Han, Leia ve Chewbacca tuzağa düşer. Vader, Luke’u yakalamak için Han’ı karbonit içinde dondurmaya karar verir. Leia ona duygularını söyler ve Han donar. Boba Fett onu Jabba’ya teslim etmek üzere götürür.',
     },

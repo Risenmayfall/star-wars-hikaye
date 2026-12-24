@@ -12,6 +12,7 @@ import OlumYildiziPatlamasi from './OlumYildiziPatlamasi';
 import HothKarAnimasyonu from './HothKarAnimasyonu';
 import HothSavasAnimasyonu from './HothSavasAnimasyonu';
 import DagobahAnimasyonu from './DagobahAnimasyonu';
+import KarbonitAnimasyonu from './KarbonitAnimasyonu';
 
 type Props = { icerikId: string; bolumler: Bolum[]; aktif: number }; // aktif -1: henüz bölümlere gelinmedi
 
@@ -40,6 +41,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
   const hothKarAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'hothKar';
   const hothSavasAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'hothSavas';
   const dagobahAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'dagobah';
+  const karbonitAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'karbonit';
 
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.space }]} pointerEvents="none">
@@ -72,6 +74,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
       <HothKarAnimasyonu aktif={hothKarAcik} />
       <HothSavasAnimasyonu aktif={hothSavasAcik} />
       <DagobahAnimasyonu aktif={dagobahAcik} />
+      <KarbonitAnimasyonu aktif={karbonitAcik} />
     </View>
   );
 }
