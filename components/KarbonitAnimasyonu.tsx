@@ -22,16 +22,16 @@ const SON = 6400; // sönüş başlar
 
 const NATIVE = Platform.OS !== 'web';
 
-type KisiProps = { x: number; w: number; h: number; yer: number; dx: any; aci: any; op: any; children: ReactNode };
+type KisiProps = { x: number; w: number; h: number; yer: number; dx: any; aci: any; op: any; ayna?: boolean; children: ReactNode };
 
-// Ayakları yerde duran bir karakter: eğilme ayaklardan döner
-function Kisi({ x, w, h, yer, dx, aci, op, children }: KisiProps) {
+// Ayakları yerde duran bir karakter: eğilme ayaklardan döner; ayna=true ise yatayda çevrilir
+function Kisi({ x, w, h, yer, dx, aci, op, ayna, children }: KisiProps) {
   return (
     <Animated.View
       pointerEvents="none"
       style={{
         position: 'absolute', left: x - w / 2, top: yer - h, width: w, height: h, opacity: op,
-        transform: [{ translateX: dx }, { translateY: h / 2 }, { rotate: aci }, { translateY: -h / 2 }],
+        transform: [{ translateX: dx }, { translateY: h / 2 }, { rotate: aci }, { translateY: -h / 2 }, { scaleX: ayna ? -1 : 1 }],
       }}
     >
       {children}
@@ -41,8 +41,10 @@ function Kisi({ x, w, h, yer, dx, aci, op, children }: KisiProps) {
 
 type OdaProps = { W: number; H: number; floorY: number; px: number; pw: number };
 
-// Arka duvar, kolonlar, tavan kirişi ve çukurlu zemin
 function Oda({ W, H, floorY, px, pw }: OdaProps) {
+  const sol = px - pw / 2;
+  const sag = px + pw / 2;
+  const ust = H * 0.08;
   const kolonlar = useMemo(
     () =>
       Array.from({ length: 8 }, (_, i) => ({
@@ -51,40 +53,83 @@ function Oda({ W, H, floorY, px, pw }: OdaProps) {
       })),
     [W]
   );
-  const sol = px - pw / 2;
-  const sag = px + pw / 2;
+  const dikey = useMemo(() => Array.from({ length: Math.ceil(W / 90) }, (_, i) => i * 90 + 20), [W]);
   const izgara = useMemo(() => Array.from({ length: Math.ceil(W / 26) }, (_, i) => i * 26), [W]);
+  const seritler = useMemo(() => Array.from({ length: 7 }, (_, i) => i * 12), []);
+  const yatay = [0.22, 0.34, 0.5, 0.64];
+  const borular = [0.135, 0.17];
   return (
     <Svg width={W} height={H} style={StyleSheet.absoluteFill}>
       <Defs>
+        <SvgGradyan id="ko-arka" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor="#05080d" />
+          <Stop offset="1" stopColor="#0d141e" />
+        </SvgGradyan>
         <SvgGradyan id="ko-kolon" x1="0" y1="0" x2="1" y2="0">
           <Stop offset="0" stopColor="#04060a" />
           <Stop offset="0.7" stopColor="#10161f" />
           <Stop offset="1" stopColor="#1b2431" />
         </SvgGradyan>
+        <SvgGradyan id="ko-boru" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor="#1b2531" />
+          <Stop offset="0.5" stopColor="#0b1119" />
+          <Stop offset="1" stopColor="#05080d" />
+        </SvgGradyan>
         <SvgGradyan id="ko-zemin" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#0d121a" />
+          <Stop offset="0" stopColor="#101722" />
           <Stop offset="1" stopColor="#030508" />
         </SvgGradyan>
       </Defs>
-      <Rect x={0} y={H * 0.08} width={W} height={H * 0.022} fill="#0a0e15" />
-      <Rect x={0} y={H * 0.102} width={W} height={1.5} fill="#ffb070" opacity={0.18} />
-      {kolonlar.map((k, i) => (
-        <Rect key={i} x={k.x} y={H * 0.08} width={k.w} height={floorY - H * 0.08} fill="url(#ko-kolon)" />
+
+      {/* arka duvar ve panel dikişleri */}
+      <Rect x={0} y={ust} width={W} height={floorY - ust} fill="url(#ko-arka)" />
+      {dikey.map((x) => (
+        <Rect key={`v${x}`} x={x} y={H * 0.12} width={1.2} height={floorY - H * 0.12} fill="#000000" opacity={0.35} />
       ))}
-      <Rect x={0} y={H * 0.3} width={W} height={H * 0.012} fill="#0b1018" opacity={0.9} />
-      <Rect x={0} y={H * 0.46} width={W} height={H * 0.008} fill="#0b1018" opacity={0.8} />
+      {yatay.map((k) => (
+        <Rect key={`h${k}`} x={0} y={H * k} width={W} height={1.4} fill="#000000" opacity={0.4} />
+      ))}
+      {yatay.map((k) => (
+        <Rect key={`hl${k}`} x={0} y={H * k + 1.4} width={W} height={1} fill="#ffb070" opacity={0.05} />
+      ))}
+
+      {/* tavan kirişi ve borular */}
+      <Rect x={0} y={ust} width={W} height={H * 0.022} fill="#0a0e15" />
+      <Rect x={0} y={H * 0.102} width={W} height={1.5} fill="#ffb070" opacity={0.18} />
+      {borular.map((k) => (
+        <Rect key={`b${k}`} x={0} y={H * k} width={W} height={H * 0.018} fill="url(#ko-boru)" />
+      ))}
+      {borular.map((k) => (
+        <Rect key={`bl${k}`} x={0} y={H * k + 2} width={W} height={1.2} fill="#ffffff" opacity={0.08} />
+      ))}
+
+      {/* kolonlar: panel çizgisi ve turuncu ışık yarığı */}
+      {kolonlar.map((k, i) => (
+        <Rect key={`k${i}`} x={k.x} y={ust} width={k.w} height={floorY - ust} fill="url(#ko-kolon)" />
+      ))}
+      {kolonlar.map((k, i) => (
+        <Rect key={`ky${i}`} x={k.x + k.w * 0.42} y={ust + H * 0.04} width={k.w * 0.16} height={floorY - ust - H * 0.08} fill="#ffb070" opacity={0.1} />
+      ))}
+      {kolonlar.map((k, i) => (
+        <Rect key={`kr${i}`} x={k.x + k.w - 1.5} y={ust} width={1.5} height={floorY - ust} fill="#ffb070" opacity={0.2} />
+      ))}
+
+      {/* zemin ve çukur kenarı */}
       <Path d={`M-40 ${floorY} L${sol} ${floorY} L${sol} ${H} L-40 ${H} Z`} fill="url(#ko-zemin)" />
       <Path d={`M${sag} ${floorY} L${W + 40} ${floorY} L${W + 40} ${H} L${sag} ${H} Z`} fill="url(#ko-zemin)" />
-      <Path
-        d={`M-40 ${floorY} L${sol} ${floorY} M${sag} ${floorY} L${W + 40} ${floorY}`}
-        stroke="#ffb070" strokeOpacity={0.45} strokeWidth={1.6}
-      />
+      <Path d={`M-40 ${floorY} L${sol} ${floorY} M${sag} ${floorY} L${W + 40} ${floorY}`} stroke="#ffb070" strokeOpacity={0.5} strokeWidth={1.8} />
       {izgara.map((x) =>
         x < sol - 4 || x > sag + 4 ? (
-          <Rect key={x} x={x} y={floorY + 4} width={1} height={12} fill="#ffb070" opacity={0.08} />
+          <Rect key={`z${x}`} x={x} y={floorY + 4} width={1} height={H - floorY} fill="#ffb070" opacity={0.07} />
         ) : null
       )}
+      <Rect x={0} y={floorY + 16} width={W} height={1.2} fill="#000000" opacity={0.5} />
+      {seritler.map((i) => (
+        <Path key={`ts${i}`} d={`M${sol - 84 + i} ${floorY + 2} l8 0 l-4 9 l-8 0 Z`} fill="#ffb070" opacity={0.2} />
+      ))}
+      {seritler.map((i) => (
+        <Path key={`tg${i}`} d={`M${sag + 4 + i} ${floorY + 2} l8 0 l-4 9 l-8 0 Z`} fill="#ffb070" opacity={0.2} />
+      ))}
     </Svg>
   );
 }
@@ -117,7 +162,7 @@ function kurSahne(W: number, H: number, t: Animated.Value) {
   const pw = bw * 1.5; // çukurun genişliği
   const clipH = bh + 30;
   const drop = bh + 34; // platformun tamamen gizlendiği derinlik
-  const px = ax0 + aw * 0.5;
+  const px = ax0 + aw * 0.54;
 
   const K = {
     han: { h: LH, w: (LH * 100) / 260 },
@@ -129,13 +174,13 @@ function kurSahne(W: number, H: number, t: Animated.Value) {
   };
   const yerlestir = (oran: number, genislik: number) =>
     Math.min(W - genislik / 2 - 4, Math.max(genislik / 2 + 4, ax0 + aw * oran));
-  const pos = {
-    chew: yerlestir(0.09, K.chew.w),
-    leia: yerlestir(0.25, K.leia.w),
-    troop1: yerlestir(0.74, K.troop.w),
-    vader: yerlestir(0.86, K.vader.w),
-    troop2: yerlestir(0.96, K.troop.w),
-    boba: yerlestir(0.6, K.boba.w),
+    const pos = {
+    chew: yerlestir(0.2, K.chew.w),
+    leia: yerlestir(0.34, K.leia.w),
+    troop1: yerlestir(0.755, K.troop.w),
+    vader: yerlestir(0.865, K.vader.w),
+    troop2: yerlestir(0.965, K.troop.w),
+    boba: yerlestir(0.62, K.boba.w),
   };
   const bobaYer = floorY - H * 0.055;
 
@@ -293,13 +338,13 @@ export default function KarbonitAnimasyonu({ aktif }: { aktif: boolean }) {
         </Kisi>
 
         {/* sağ taraf: Vader ve stormtrooper'lar */}
-        <Kisi x={s.pos.vader} w={s.K.vader.w} h={s.K.vader.h} yer={s.floorY} dx={s.zero} aci={s.zeroAci} op={s.giris}>
+        <Kisi x={s.pos.vader} w={s.K.vader.w} h={s.K.vader.h} yer={s.floorY} dx={s.zero} aci={s.zeroAci} op={s.giris} ayna>
           <VaderSilueti w={s.K.vader.w} h={s.K.vader.h} />
         </Kisi>
-        <Kisi x={s.pos.troop1} w={s.K.troop.w} h={s.K.troop.h} yer={s.floorY} dx={s.zero} aci={s.zeroAci} op={s.giris}>
+        <Kisi x={s.pos.troop1} w={s.K.troop.w} h={s.K.troop.h} yer={s.floorY} dx={s.zero} aci={s.zeroAci} op={s.giris} ayna>
           <StormtrooperSilueti w={s.K.troop.w} h={s.K.troop.h} />
         </Kisi>
-        <Kisi x={s.pos.troop2} w={s.K.troop.w} h={s.K.troop.h} yer={s.floorY} dx={s.zero} aci={s.zeroAci} op={s.giris}>
+        <Kisi x={s.pos.troop2} w={s.K.troop.w} h={s.K.troop.h} yer={s.floorY} dx={s.zero} aci={s.zeroAci} op={s.giris} ayna>
           <StormtrooperSilueti w={s.K.troop.w} h={s.K.troop.h} />
         </Kisi>
 
