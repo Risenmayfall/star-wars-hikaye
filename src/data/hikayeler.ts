@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba';
 
 export type Bolum = {
   id: string;
@@ -98,7 +98,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'jabba',
       baslik: 'Jabba’nın Sarayı',
       renk: '#5a3a1a',
-      efekt: 'yok',
+      efekt: 'jabba',
       metin:
         'Han Solo hâlâ karbonit içindedir ve Jabba’nın sarayında bir süs gibi sergilenmektedir. Leia, kılık değiştirip saraya sızar ve Han’ı çözer. Jabba onu da esir alır. Luke gelir, ama o da yakalanır ve Sarlacc çukuruna atılmak üzere çöle götürülür. Çukurun üstündeki mavnada çıkan çatışmada Luke dostlarını kurtarır, Leia ise Jabba’yı kendi zinciriyle boğar. Boba Fett karışıklıkta çukurun içine düşer.',
     },
