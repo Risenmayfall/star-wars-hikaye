@@ -93,4 +93,46 @@ export const hikayeler: Record<string, Bolum[]> = {
         'Luke, arkadaşlarını kurtarmak için Bulut Şehri’ne gelir ve Vader’la ışın kılıcı düellosuna girer. Düello sırasında Luke’un eli kesilir. Vader, ona gerçeği açıklar: Luke’un babası, kendisidir. Vader ona birlikte yönetmeyi teklif eder. Luke bunu reddedip kendini boşluğa bırakır, Lando ve Leia onu son anda kurtarır.',
     },
   ],
+    'return-of-the-jedi': [
+    {
+      id: 'jabba',
+      baslik: 'Jabba’nın Sarayı',
+      renk: '#5a3a1a',
+      efekt: 'yok',
+      metin:
+        'Han Solo hâlâ karbonit içindedir ve Jabba’nın sarayında bir süs gibi sergilenmektedir. Leia, kılık değiştirip saraya sızar ve Han’ı çözer. Jabba onu da esir alır. Luke gelir, ama o da yakalanır ve Sarlacc çukuruna atılmak üzere çöle götürülür. Çukurun üstündeki mavnada çıkan çatışmada Luke dostlarını kurtarır, Leia ise Jabba’yı kendi zinciriyle boğar. Boba Fett karışıklıkta çukurun içine düşer.',
+    },
+    {
+      id: 'endor',
+      baslik: 'Endor Ormanı',
+      renk: '#1f3a22',
+      efekt: 'yok',
+      metin:
+        'İsyancılar, yeni Ölüm Yıldızı’nın koruyucu kalkanını kapatmak için Endor’un ormanına iner. Leia, İmparatorluk devriyelerinden kaçarken hız motoruyla ağaçların arasında kovalamacaya girer. Düştüğü yerde Wicket adında küçük bir ewok’la tanışır. Ewok’lar önce şüphelenir, sonra isyancıları kabilelerine kabul eder.',
+    },
+    {
+      id: 'imparator',
+      baslik: 'İmparator’un Taht Odası',
+      renk: '#2a1a3a',
+      efekt: 'yok',
+      metin:
+        'Luke, babasının içinde hâlâ iyilik olduğuna inanır. İsyancıların planı da bu yüzden onun için bir tuzaktır. Kendini teslim eder ve Vader onu ikinci Ölüm Yıldızı’na, İmparator Palpatine’in karşısına çıkarır. İmparator, Luke’u öfkeye ve korkuya itmek ister. Dışarıda isyancı filosunun gelmekte olduğunu ve her şeyin bir tuzak olduğunu söyler.',
+    },
+    {
+      id: 'luke-vader',
+      baslik: 'Luke ve Vader',
+      renk: '#3a1a2a',
+      efekt: 'isinKilici',
+      metin:
+        'Vader, Luke’un bir kız kardeşi olduğunu fark eder ve onu da Karanlık Taraf’a çekmekten söz eder. Luke öfkeyle saldırır ve Vader’ı yener. Vader’ın elini kestiği an kendi eline ve babasının makine elinin içindeki insana bakar. Kılıcını bırakır ve Karanlık Taraf’a geçmeyi reddeder. İmparator, Luke’a Güç yıldırımları fırlatır. Vader oğlunu acı içinde görünce İmparator’u kaldırıp boşluğa atar.',
+    },
+    {
+      id: 'endor-savasi',
+      baslik: 'Endor Savaşı',
+      renk: '#14284a',
+      efekt: 'yok',
+      metin:
+        'Endor’da isyancılar kalkan jeneratörünü yok eder. Yukarıda Lando, Falcon’la ikinci Ölüm Yıldızı’nın içine dalar ve reaktörü vurur. Falcon istasyondan son anda çıkar, Ölüm Yıldızı patlar. Zafer, Endor’da ve galaksinin dört bir yanında kutlanır.',
+    },
+  ],
 };
