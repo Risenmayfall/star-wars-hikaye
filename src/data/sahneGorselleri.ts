@@ -13,4 +13,9 @@ export const sahneGorselleri: Record<string, ImageSourcePropType> = {
   'empire-strikes-back/dagobah': require('../../assets/images/scenes/empire-dagobah.webp'),
   'empire-strikes-back/bulut-sehri': require('../../assets/images/scenes/empire-bulut-sehri.webp'),
   'empire-strikes-back/luke-vader': require('../../assets/images/scenes/empire-luke-vader.webp'),
+    'return-of-the-jedi/jabba': require('../../assets/images/scenes/jedi-jabba.webp'),
+  'return-of-the-jedi/endor': require('../../assets/images/scenes/jedi-endor.webp'),
+  'return-of-the-jedi/imparator': require('../../assets/images/scenes/jedi-imparator.webp'),
+  'return-of-the-jedi/luke-vader': require('../../assets/images/scenes/jedi-luke-vader.webp'),
+  'return-of-the-jedi/endor-savasi': require('../../assets/images/scenes/jedi-endor-savasi.webp'),
 };
