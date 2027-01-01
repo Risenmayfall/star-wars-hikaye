@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus' | 'nabooKusatmasi' | 'podYarisi' | 'coruscantSenato';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus' | 'nabooKusatmasi' | 'podYarisi' | 'coruscantSenato' | 'kaderlerinDuellosu';
 
 export type Bolum = {
   id: string;
@@ -164,7 +164,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'kaderlerin-duellosu',
       baslik: 'Kaderlerin Düellosu',
       renk: '#3b1824',
-      efekt: 'yok',
+      efekt: 'kaderlerinDuellosu',
       metin:
         'Naboo sarayında Qui-Gon ve Obi-Wan, çift taraflı kırmızı ışın kılıcını kullanan Darth Maul’la karşılaşır. Enerji kapıları üçünü ayırdığında Maul, Qui-Gon’u ölümcül şekilde yaralar. Öfkelenen Obi-Wan ustasının kılıcıyla Maul’u yener. Qui-Gon son nefesinde Obi-Wan’dan Anakin’i eğitmesini ister.',
     },
