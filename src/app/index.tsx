@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Animated, Platform, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import ShipScene from '../../components/ShipScene';
+import IntroVideo from '../../components/IntroVideo';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { colors, fonts, space } from '../../constants/theme';
 
@@ -22,7 +22,7 @@ export default function Index() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.space }}>
       <View style={{ height: yukseklik }}>
-        <ShipScene yukseklik={yukseklik} />
+        <IntroVideo />
 
         <Animated.View style={[stil.baslikAlani, { opacity: gorun }]} pointerEvents="none">
           <Text style={stil.giris}>Çok uzun zaman önce, çok uzak bir galakside…</Text>
