@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus';
 
 export type Bolum = {
   id: string;
@@ -106,7 +106,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'endor',
       baslik: 'Endor Ormanı',
       renk: '#1f3a22',
-      efekt: 'yok',
+      efekt: 'endor',
       metin:
         'İsyancılar, yeni Ölüm Yıldızı’nın koruyucu kalkanını kapatmak için Endor’un ormanına iner. Leia, İmparatorluk devriyelerinden kaçarken hız motoruyla ağaçların arasında kovalamacaya girer. Düştüğü yerde Wicket adında küçük bir ewok’la tanışır. Ewok’lar önce şüphelenir, sonra isyancıları kabilelerine kabul eder.',
     },
@@ -114,7 +114,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'imparator',
       baslik: 'İmparator’un Taht Odası',
       renk: '#2a1a3a',
-      efekt: 'yok',
+      efekt: 'imparator',
       metin:
         'Luke, babasının içinde hâlâ iyilik olduğuna inanır. İsyancıların planı da bu yüzden onun için bir tuzaktır. Kendini teslim eder ve Vader onu ikinci Ölüm Yıldızı’na, İmparator Palpatine’in karşısına çıkarır. İmparator, Luke’u öfkeye ve korkuya itmek ister. Dışarıda isyancı filosunun gelmekte olduğunu ve her şeyin bir tuzak olduğunu söyler.',
     },
@@ -122,7 +122,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'luke-vader',
       baslik: 'Luke ve Vader',
       renk: '#3a1a2a',
-      efekt: 'isinKilici',
+      efekt: 'kurtulus',
       metin:
         'Vader, Luke’un bir kız kardeşi olduğunu fark eder ve onu da Karanlık Taraf’a çekmekten söz eder. Luke öfkeyle saldırır ve Vader’ı yener. Vader’ın elini kestiği an kendi eline ve babasının makine elinin içindeki insana bakar. Kılıcını bırakır ve Karanlık Taraf’a geçmeyi reddeder. İmparator, Luke’a Güç yıldırımları fırlatır. Vader oğlunu acı içinde görünce İmparator’u kaldırıp boşluğa atar.',
     },
@@ -130,7 +130,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'endor-savasi',
       baslik: 'Endor Savaşı',
       renk: '#14284a',
-      efekt: 'yok',
+      efekt: 'olumYildiziPatlama',
       metin:
         'Endor’da isyancılar kalkan jeneratörünü yok eder. Yukarıda Lando, Falcon’la ikinci Ölüm Yıldızı’nın içine dalar ve reaktörü vurur. Falcon istasyondan son anda çıkar, Ölüm Yıldızı patlar. Zafer, Endor’da ve galaksinin dört bir yanında kutlanır.',
     },
