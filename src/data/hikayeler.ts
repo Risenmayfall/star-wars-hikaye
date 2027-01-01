@@ -135,4 +135,46 @@ export const hikayeler: Record<string, Bolum[]> = {
         'Endor’da isyancılar kalkan jeneratörünü yok eder. Yukarıda Lando, Falcon’la ikinci Ölüm Yıldızı’nın içine dalar ve reaktörü vurur. Falcon istasyondan son anda çıkar, Ölüm Yıldızı patlar. Zafer, Endor’da ve galaksinin dört bir yanında kutlanır.',
     },
   ],
+  'phantom-menace': [
+    {
+      id: 'naboo-kusatmasi',
+      baslik: 'Naboo Kuşatması',
+      renk: '#2a3a4a',
+      efekt: 'yok',
+      metin:
+        'Ticaret Federasyonu, barışçıl Naboo gezegenini kuşatır. Jedi ustası Qui-Gon Jinn ve çırağı Obi-Wan Kenobi, durumu çözmek için gönderilir ama tuzağa düşerler. Gezegenin genç kraliçesi Padmé Amidala’yı kurtarıp ablukayı yararak kaçarlar. Hasarlı gemileri onları çöl gezegeni Tatooine’e inmeye zorlar.',
+    },
+    {
+      id: 'anakin-ve-pod',
+      baslik: 'Tatooine ve Pod Yarışı',
+      renk: '#5a3a1e',
+      efekt: 'yok',
+      metin:
+        'Tatooine’de Qui-Gon, Güç’ün olağanüstü yoğun olduğu küçük bir köle çocukla tanışır: Anakin Skywalker. Gemiyi onarmak için gereken parçaları kazanmanın tek yolu tehlikeli pod yarışıdır. Anakin yarışı kazanır ve özgürlüğüne kavuşur. Ayrılırlarken kırmızı yüzlü gizemli bir Sith savaşçısı olan Darth Maul, Qui-Gon’a saldırır.',
+    },
+    {
+      id: 'coruscant',
+      baslik: 'Galaktik Senato',
+      renk: '#2b2f45',
+      efekt: 'yok',
+      metin:
+        'Grup, galaksinin başkenti Coruscant’a ulaşır. Padmé, Senato’dan yardım ister ama bürokrasi yüzünden sonuç alamaz; bunun üzerine senatör Palpatine’in desteğiyle güvensizlik oylaması başlatır. Qui-Gon, Anakin’in Jedi olarak eğitilmesini ister ama Konsey çocuğun içinde korku ve öfke sezer. Kraliçe ise halkını kurtarmak için Naboo’ya dönmeye karar verir.',
+    },
+    {
+      id: 'kaderlerin-duellosu',
+      baslik: 'Kaderlerin Düellosu',
+      renk: '#3b1824',
+      efekt: 'yok',
+      metin:
+        'Naboo sarayında Qui-Gon ve Obi-Wan, çift taraflı kırmızı ışın kılıcını kullanan Darth Maul’la karşılaşır. Enerji kapıları üçünü ayırdığında Maul, Qui-Gon’u ölümcül şekilde yaralar. Öfkelenen Obi-Wan ustasının kılıcıyla Maul’u yener. Qui-Gon son nefesinde Obi-Wan’dan Anakin’i eğitmesini ister.',
+    },
+    {
+      id: 'naboo-zaferi',
+      baslik: 'Naboo Savaşı',
+      renk: '#1f3a2a',
+      efekt: 'yok',
+      metin:
+        'Aşağıda Gungan ordusu Federasyon droidlerine karşı savaşırken yukarıda Naboo pilotları kontrol gemisine saldırır. Yanlışlıkla bir yıldız savaşçısının içine giren Anakin, droid gemisinin reaktörünü patlatır ve savaş kazanılır. Palpatine Yüce Şansölye seçilir; Obi-Wan ise Anakin’i çırağı olarak kabul eder.',
+    },
+  ],
 };
