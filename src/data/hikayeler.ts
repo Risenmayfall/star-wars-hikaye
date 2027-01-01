@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus' | 'nabooKusatmasi' | 'podYarisi';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus' | 'nabooKusatmasi' | 'podYarisi' | 'coruscantSenato';
 
 export type Bolum = {
   id: string;
@@ -156,7 +156,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'coruscant',
       baslik: 'Galaktik Senato',
       renk: '#2b2f45',
-      efekt: 'yok',
+      efekt: 'coruscantSenato',
       metin:
         'Grup, galaksinin başkenti Coruscant’a ulaşır. Padmé, Senato’dan yardım ister ama bürokrasi yüzünden sonuç alamaz; bunun üzerine senatör Palpatine’in desteğiyle güvensizlik oylaması başlatır. Qui-Gon, Anakin’in Jedi olarak eğitilmesini ister ama Konsey çocuğun içinde korku ve öfke sezer. Kraliçe ise halkını kurtarmak için Naboo’ya dönmeye karar verir.',
     },

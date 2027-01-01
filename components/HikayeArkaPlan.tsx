@@ -19,6 +19,7 @@ import ImparatorAnimasyonu from './ImparatorAnimasyonu';
 import KurtulusAnimasyonu from './KurtulusAnimasyonu';
 import NabooKusatmasiAnimasyonu from './NabooKusatmasiAnimasyonu';
 import PodYarisiAnimasyonu from './PodYarisiAnimasyonu';
+import CoruscantAnimasyonu from './CoruscantAnimasyonu';
 
 type Props = { icerikId: string; bolumler: Bolum[]; aktif: number }; // aktif -1: henüz bölümlere gelinmedi
 
@@ -54,6 +55,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
   const kurtulusAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'kurtulus';
   const nabooKusatmasiAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'nabooKusatmasi';
   const podYarisiAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'podYarisi';
+  const coruscantSenatoAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'coruscantSenato';
 
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.space }]} pointerEvents="none">
@@ -93,6 +95,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
       <KurtulusAnimasyonu aktif={kurtulusAcik} />
       <NabooKusatmasiAnimasyonu aktif={nabooKusatmasiAcik} />
       <PodYarisiAnimasyonu aktif={podYarisiAcik} />
+      <CoruscantAnimasyonu aktif={coruscantSenatoAcik} />
     </View>
   );
 }
