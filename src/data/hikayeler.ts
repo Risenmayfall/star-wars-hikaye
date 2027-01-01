@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus' | 'nabooKusatmasi';
 
 export type Bolum = {
   id: string;
@@ -140,7 +140,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'naboo-kusatmasi',
       baslik: 'Naboo Kuşatması',
       renk: '#2a3a4a',
-      efekt: 'yok',
+      efekt: 'nabooKusatmasi',
       metin:
         'Ticaret Federasyonu, barışçıl Naboo gezegenini kuşatır. Jedi ustası Qui-Gon Jinn ve çırağı Obi-Wan Kenobi, durumu çözmek için gönderilir ama tuzağa düşerler. Gezegenin genç kraliçesi Padmé Amidala’yı kurtarıp ablukayı yararak kaçarlar. Hasarlı gemileri onları çöl gezegeni Tatooine’e inmeye zorlar.',
     },

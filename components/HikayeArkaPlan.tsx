@@ -17,6 +17,7 @@ import JabbaAnimasyonu from './JabbaAnimasyonu';
 import EndorAnimasyonu from './EndorAnimasyonu';
 import ImparatorAnimasyonu from './ImparatorAnimasyonu';
 import KurtulusAnimasyonu from './KurtulusAnimasyonu';
+import NabooKusatmasiAnimasyonu from './NabooKusatmasiAnimasyonu';
 
 type Props = { icerikId: string; bolumler: Bolum[]; aktif: number }; // aktif -1: henüz bölümlere gelinmedi
 
@@ -50,6 +51,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
   const endorAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'endor';
   const imparatorAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'imparator';
   const kurtulusAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'kurtulus';
+  const nabooKusatmasiAcik = aktif >= 0 && bolumler[aktif]?.efekt === 'nabooKusatmasi';
 
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.space }]} pointerEvents="none">
@@ -87,6 +89,7 @@ export default function HikayeArkaPlan({ icerikId, bolumler, aktif }: Props) {
       <EndorAnimasyonu aktif={endorAcik} />
       <ImparatorAnimasyonu aktif={imparatorAcik} />
       <KurtulusAnimasyonu aktif={kurtulusAcik} />
+      <NabooKusatmasiAnimasyonu aktif={nabooKusatmasiAcik} />
     </View>
   );
 }
