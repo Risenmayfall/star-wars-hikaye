@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus' | 'nabooKusatmasi';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus' | 'nabooKusatmasi' | 'podYarisi';
 
 export type Bolum = {
   id: string;
@@ -148,7 +148,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'anakin-ve-pod',
       baslik: 'Tatooine ve Pod Yarışı',
       renk: '#5a3a1e',
-      efekt: 'yok',
+      efekt: 'podYarisi',
       metin:
         'Tatooine’de Qui-Gon, Güç’ün olağanüstü yoğun olduğu küçük bir köle çocukla tanışır: Anakin Skywalker. Gemiyi onarmak için gereken parçaları kazanmanın tek yolu tehlikeli pod yarışıdır. Anakin yarışı kazanır ve özgürlüğüne kavuşur. Ayrılırlarken kırmızı yüzlü gizemli bir Sith savaşçısı olan Darth Maul, Qui-Gon’a saldırır.',
     },
