@@ -3,7 +3,6 @@ import { Animated, Easing, Platform, StyleSheet, useWindowDimensions, View } fro
 import { LinearGradient } from 'expo-linear-gradient';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { Bicak, Sap } from './Kilic';
-import { CiftTarafliKilic } from './MaulKarakterleri';
 import CarpismaPatlamasi from './CarpismaPatlamasi';
 import { rnd, trap } from './animasyonYardimcilari';
 
@@ -20,6 +19,7 @@ const VUR_CIFT_2 = 5800;
 
 const YESIL = { renk: '#2dff7a', acik: '#e2ffec' };
 const MAVI = { renk: '#2f7bff', acik: '#cfe4ff' };
+const KIRMIZI = { renk: '#ff2a3d', acik: '#ffd9d9' };
 
 const IZ = [
   { g: 0.007, o: 0.48 }, { g: 0.014, o: 0.36 }, { g: 0.022, o: 0.26 },
@@ -75,8 +75,11 @@ function kurSahne(W: number, H: number, t: Animated.Value) {
   // Çift taraflı kırmızı kılıcın merkezi (sağ-orta denge noktası)
   const rx = W * 0.6;
   const ry = H * 0.5;
-  const ciftW = Math.min(Math.max(W, H) * 0.72, 760);
-  const ciftH = (ciftW * 28) / 260;
+  const ciftHL = BH * 2.2;
+  const ciftHH = BH * 0.62;
+  const ciftBladeL = Math.max(L * 0.92, 260);
+  const ciftW = ciftHL * 2 + ciftBladeL * 2;
+  const ciftH = BH;
 
   // Çarpışma noktaları (kırmızı çift bıçağın üst/alt/orta temas yerleri)
   const ptY1 = { x: W * 0.52, y: H * 0.34 };
@@ -182,7 +185,7 @@ function kurSahne(W: number, H: number, t: Animated.Value) {
     t.interpolate({ inputRange: [c / D, (c + 820) / D], outputRange: [0, 1], extrapolate: 'clamp' });
 
   return {
-    BH, L, ciftW, ciftH, ry,
+    BH, L, ciftW, ciftH, ciftHL, ciftHH, ciftBladeL, ry,
     ptY1, ptM1, ptC1Y, ptC1M, ptM2, ptC2Y, ptC2M,
     yesilAna: yesil(0),
     maviAna: mavi(0),
@@ -248,6 +251,43 @@ function AnaKilic({ poz, L, BH, tur, kimlik }: Omit<KilicProps, 'iz'>) {
         <Sap HL={HL} HH={HH} renk={tur.renk} koyu={false} kimlik={kimlik} />
       </View>
     </Animated.View>
+  );
+}
+
+function CiftKilicAyniStil({
+  BH, HL, HH, bladeL, sade, kimlik,
+}: {
+  BH: number;
+  HL: number;
+  HH: number;
+  bladeL: number;
+  sade?: boolean;
+  kimlik: string;
+}) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', height: BH }}>
+      {/* sol kırmızı bıçak (sola uzanır) */}
+      <View style={{ width: bladeL, height: BH, transform: [{ rotate: '180deg' }] }}>
+        <Bicak L={bladeL} BH={BH} renk={KIRMIZI.renk} acik={KIRMIZI.acik} kimlik={`${kimlik}-sol`} sade={sade} />
+      </View>
+      {/* kabza alanı (izlerde aynı hizayı korumak için boşluk) */}
+      {sade ? (
+        <View style={{ width: HL * 2, height: HH }} />
+      ) : (
+        <>
+          <View style={{ width: HL, height: HH, transform: [{ rotate: '180deg' }] }}>
+            <Sap HL={HL} HH={HH} renk={KIRMIZI.renk} koyu kimlik={`${kimlik}-sap-sol`} />
+          </View>
+          <View style={{ width: HL, height: HH }}>
+            <Sap HL={HL} HH={HH} renk={KIRMIZI.renk} koyu kimlik={`${kimlik}-sap-sag`} />
+          </View>
+        </>
+      )}
+      {/* sağ kırmızı bıçak (sağa uzanır) */}
+      <View style={{ width: bladeL, height: BH }}>
+        <Bicak L={bladeL} BH={BH} renk={KIRMIZI.renk} acik={KIRMIZI.acik} kimlik={`${kimlik}-sag`} sade={sade} />
+      </View>
+    </View>
   );
 }
 
@@ -325,11 +365,11 @@ export default function KaderlerinDuellosuAnimasyonu({ aktif }: { aktif: boolean
               transform: [{ translateX: p.x }, { rotate: p.aci }],
             }}
           >
-            <CiftTarafliKilic w={s.ciftW} h={s.ciftH} />
+            <CiftKilicAyniStil BH={s.BH} HL={s.ciftHL} HH={s.ciftHH} bladeL={s.ciftBladeL} sade kimlik="kd-kirmizi-iz" />
           </Animated.View>
         ))}
 
-        {/* ana çift taraflı kırmızı ışın kılıcı (Darth Maul) */}
+        {/* ana çift taraflı kırmızı ışın kılıcı (diğerleriyle aynı kabza ve bıçak stili) */}
         <Animated.View
           style={{
             position: 'absolute',
@@ -340,7 +380,7 @@ export default function KaderlerinDuellosuAnimasyonu({ aktif }: { aktif: boolean
             transform: [{ translateX: s.kirmiziX }, { rotate: s.kirmiziAci }],
           }}
         >
-          <CiftTarafliKilic w={s.ciftW} h={s.ciftH} />
+          <CiftKilicAyniStil BH={s.BH} HL={s.ciftHL} HH={s.ciftHH} bladeL={s.ciftBladeL} kimlik="kd-kirmizi" />
         </Animated.View>
 
         {/* yeşil (Qui-Gon) ve mavi (Obi-Wan) ışın kılıçları */}
