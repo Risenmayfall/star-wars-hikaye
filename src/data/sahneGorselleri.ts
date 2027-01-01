@@ -18,4 +18,9 @@ export const sahneGorselleri: Record<string, ImageSourcePropType> = {
   'return-of-the-jedi/imparator': require('../../assets/images/scenes/jedi-imparator.webp'),
   'return-of-the-jedi/luke-vader': require('../../assets/images/scenes/jedi-luke-vader.webp'),
   'return-of-the-jedi/endor-savasi': require('../../assets/images/scenes/jedi-endor-savasi.webp'),
+  'phantom-menace/naboo-kusatmasi': require('../../assets/images/scenes/phantom-naboo.webp'),
+  'phantom-menace/anakin-ve-pod': require('../../assets/images/scenes/phantom-pod.webp'),
+  'phantom-menace/coruscant': require('../../assets/images/scenes/phantom-coruscant.webp'),
+  'phantom-menace/kaderlerin-duellosu': require('../../assets/images/scenes/phantom-maul.webp'),
+  'phantom-menace/naboo-zaferi': require('../../assets/images/scenes/phantom-naboo-zaferi.webp'),
 };
