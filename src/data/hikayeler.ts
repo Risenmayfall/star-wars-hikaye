@@ -1,4 +1,4 @@
-export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus' | 'nabooKusatmasi' | 'podYarisi' | 'coruscantSenato' | 'kaderlerinDuellosu';
+export type Efekt = 'yok' | 'isinKilici' | 'ikiGunes' | 'leiaHologram' | 'alderaan' | 'olumYildiziPatlama' | 'hothKar' | 'hothSavas' | 'dagobah' | 'karbonit' | 'jabba' | 'endor' | 'imparator' | 'kurtulus' | 'nabooKusatmasi' | 'podYarisi' | 'coruscantSenato' | 'kaderlerinDuellosu' | 'nabooSavasi';
 
 export type Bolum = {
   id: string;
@@ -172,7 +172,7 @@ export const hikayeler: Record<string, Bolum[]> = {
       id: 'naboo-zaferi',
       baslik: 'Naboo Savaşı',
       renk: '#1f3a2a',
-      efekt: 'yok',
+      efekt: 'nabooSavasi',
       metin:
         'Aşağıda Gungan ordusu Federasyon droidlerine karşı savaşırken yukarıda Naboo pilotları kontrol gemisine saldırır. Yanlışlıkla bir yıldız savaşçısının içine giren Anakin, droid gemisinin reaktörünü patlatır ve savaş kazanılır. Palpatine Yüce Şansölye seçilir; Obi-Wan ise Anakin’i çırağı olarak kabul eder.',
     },
