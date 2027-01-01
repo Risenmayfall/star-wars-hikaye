@@ -177,4 +177,46 @@ export const hikayeler: Record<string, Bolum[]> = {
         'Aşağıda Gungan ordusu Federasyon droidlerine karşı savaşırken yukarıda Naboo pilotları kontrol gemisine saldırır. Yanlışlıkla bir yıldız savaşçısının içine giren Anakin, droid gemisinin reaktörünü patlatır ve savaş kazanılır. Palpatine Yüce Şansölye seçilir; Obi-Wan ise Anakin’i çırağı olarak kabul eder.',
     },
   ],
+  'attack-of-the-clones': [
+    {
+      id: 'suikast-girisi',
+      baslik: 'Coruscant Takibi',
+      renk: '#2a2a4a',
+      efekt: 'yok',
+      metin:
+        'Naboo olaylarından on yıl sonra galaksi bölünmenin eşiğindedir. Eski kraliçe, şimdiki senatör Padmé Amidala’ya suikast girişiminde bulunulur. Obi-Wan ve artık yetişkin bir Jedi çırağı olan Anakin, Coruscant’ın gökyüzü trafiğinde suikastçıyı kovalar. İpucu onları gizemli bir okyanus gezegenine götürür.',
+    },
+    {
+      id: 'kamino',
+      baslik: 'Kamino ve Klon Ordusu',
+      renk: '#1e3a4c',
+      efekt: 'yok',
+      metin:
+        'Obi-Wan, yağmurlu Kamino gezegenine ulaşır ve Jedi arşivlerinden silinmiş büyük bir sırla karşılaşır: Cumhuriyet için hazırlanmış dev bir klon ordusu. Klonların kaynağı ödül avcısı Jango Fett’tir. Obi-Wan onunla çarpışır ve kaçan gemisinin peşine takılıp Geonosis’e kadar gider.',
+    },
+    {
+      id: 'naboo-ve-tatooine',
+      baslik: 'Yasak Aşk ve Kayıp',
+      renk: '#5a3a1e',
+      efekt: 'yok',
+      metin:
+        'Padmé’yi korumakla görevlendirilen Anakin, onunla Naboo’ya gider ve aralarında yasak bir aşk doğar. Ancak annesinin tehlikede olduğuna dair kâbuslar gören Anakin, Tatooine’e döner. Annesini çok geç bulur; öfke ve acı içinde kontrolünü kaybederek içindeki karanlığı ilk kez dışa vurur.',
+    },
+    {
+      id: 'geonosis-arenasi',
+      baslik: 'Geonosis Arenası',
+      renk: '#5c311a',
+      efekt: 'yok',
+      metin:
+        'Obi-Wan, ayrılıkçı lider Kont Dooku’nun gizli droid ordusunu keşfeder ama yakalanır. Onu kurtarmaya gelen Anakin ve Padmé de tutsak düşer. Üçü dev yaratıkların önüne atıldığı anda Mace Windu ve Jedi ordusu arenaya iner; hemen ardından Yoda’nın getirdiği klon askerleri gökyüzünü doldurur.',
+    },
+    {
+      id: 'klon-savaslari',
+      baslik: 'Klon Savaşları Başlıyor',
+      renk: '#3a1d1f',
+      efekt: 'yok',
+      metin:
+        'Anakin ve Obi-Wan, kaçmaya çalışan Kont Dooku’nun peşine düşer. Düelloda Anakin sağ kolunu kaybeder; ardından gelen Yoda, Dooku’yu geri püskürtmeyi başarır ama Dooku kaçar. Klon Savaşları resmen başlamıştır. Film, Anakin ve Padmé’nin Naboo’daki gizli düğünüyle sona erer.',
+    },
+  ],
 };
