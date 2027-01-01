@@ -8,14 +8,14 @@ import { useHyperspace } from '../context/HyperspaceContext';
 import type { Icerik } from '../src/data/icerikler';
 import { colors, fonts, space, type } from '../constants/theme';
 
-type Props = { veri: Icerik[]; baslik: string; aciklama: string; filtreler?: ReactNode };
+type Props = { veri: Icerik[]; baslik: string; aciklama: string; filtreler?: ReactNode; maxSutun?: number };
 
-export default function IcerikListesi({ veri, baslik, aciklama, filtreler }: Props) {
+export default function IcerikListesi({ veri, baslik, aciklama, filtreler, maxSutun = 4 }: Props) {
   const router = useRouter();
   const { gec } = useHyperspace();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const sutun = width >= 1000 ? 4 : width >= 700 ? 3 : 2;
+  const sutun = Math.min(maxSutun, width >= 1000 ? 4 : width >= 700 ? 3 : 2);
 
   const ust = (
     <View style={stil.ust}>

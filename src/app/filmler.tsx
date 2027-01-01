@@ -22,7 +22,8 @@ export default function Filmler() {
     <IcerikListesi
       veri={veri}
       baslik="Üçlemeler"
-      aciklama="Orijinal, Prequel ve Sequel filmleri."
+      aciklama="Prequel, Orijinal ve Sequel filmleri."
+      maxSutun={3}
       filtreler={
         <View style={{ gap: space.m }}>
           <AramaKutusu deger={arama} onChange={setArama} ipucu="Film ara" />

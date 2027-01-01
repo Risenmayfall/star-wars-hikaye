@@ -9,17 +9,17 @@ export type Icerik = {
   ozet: string;
 };
 
-export const FILM_GRUPLARI = ['Orijinal Üçleme', 'Prequel Üçlemesi', 'Sequel Üçlemesi'];
+export const FILM_GRUPLARI = ['Prequel Üçlemesi', 'Orijinal Üçleme', 'Sequel Üçlemesi'];
 
 // Özetleri ve hikâye içeriklerini sonradan zenginleştireceğiz.
 export const icerikler: Icerik[] = [
-  { id: 'a-new-hope', tur: 'film', grup: 'Orijinal Üçleme', baslik: 'A New Hope', yil: 1977, ozet: 'Luke Skywalker, galaksinin kaderini değiştirecek yolculuğuna başlar.' },
-  { id: 'empire-strikes-back', tur: 'film', grup: 'Orijinal Üçleme', baslik: 'The Empire Strikes Back', yil: 1980, ozet: 'İsyancılar kaçarken Luke, Yoda ile eğitimine devam eder.' },
-  { id: 'return-of-the-jedi', tur: 'film', grup: 'Orijinal Üçleme', baslik: 'Return of the Jedi', yil: 1983, ozet: 'İmparatorluğa karşı son büyük savaş başlar.' },
-
   { id: 'phantom-menace', tur: 'film', grup: 'Prequel Üçlemesi', baslik: 'The Phantom Menace', yil: 1999, ozet: 'Genç Anakin Skywalker, Jedi’lerin yoluna çıkar.' },
   { id: 'attack-of-the-clones', tur: 'film', grup: 'Prequel Üçlemesi', baslik: 'Attack of the Clones', yil: 2002, ozet: 'Klon Savaşları’nın fitili ateşlenir.' },
   { id: 'revenge-of-the-sith', tur: 'film', grup: 'Prequel Üçlemesi', baslik: 'Revenge of the Sith', yil: 2005, ozet: 'Anakin’in Karanlık Taraf’a düşüşü tamamlanır.' },
+
+  { id: 'a-new-hope', tur: 'film', grup: 'Orijinal Üçleme', baslik: 'A New Hope', yil: 1977, ozet: 'Luke Skywalker, galaksinin kaderini değiştirecek yolculuğuna başlar.' },
+  { id: 'empire-strikes-back', tur: 'film', grup: 'Orijinal Üçleme', baslik: 'The Empire Strikes Back', yil: 1980, ozet: 'İsyancılar kaçarken Luke, Yoda ile eğitimine devam eder.' },
+  { id: 'return-of-the-jedi', tur: 'film', grup: 'Orijinal Üçleme', baslik: 'Return of the Jedi', yil: 1983, ozet: 'İmparatorluğa karşı son büyük savaş başlar.' },
 
   { id: 'the-force-awakens', tur: 'film', grup: 'Sequel Üçlemesi', baslik: 'The Force Awakens', yil: 2015, ozet: 'Yeni bir nesil, Güç ile tanışır.' },
   { id: 'the-last-jedi', tur: 'film', grup: 'Sequel Üçlemesi', baslik: 'The Last Jedi', yil: 2017, ozet: 'Rey ve Luke’un yolları kesişir.' },
