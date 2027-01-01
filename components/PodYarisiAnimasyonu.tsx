@@ -52,8 +52,8 @@ function kurSahne(W: number, H: number, t: Animated.Value) {
   const ax0 = genis ? Math.min(panelSag, W * 0.5) : 0;
   const aw = W - ax0;
 
-  const podW = genis ? Math.min(aw * 0.36, 210) : Math.min(aw * 0.44, 180);
-  const podH = (podW * 86) / 220;
+  const podW = genis ? Math.min(aw * 0.4, 240) : Math.min(aw * 0.48, 200);
+  const podH = (podW * 110) / 280;
 
   // Sebulba önde başlar, Anakin yan yana gelip virajda onu geçer ve yarışı kazanır
   const sebulbaKf = [
