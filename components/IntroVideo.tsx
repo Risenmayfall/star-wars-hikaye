@@ -13,7 +13,7 @@ const introVideo = require('../assets/images/intro.mp4');
 
 // Videonun toplam süresi ~153.6 sn. Logoları atlamak için BASLANGIC değerini,
 // son sahnedeki döngü aralığını ise DONGU_BASLANGIC / DONGU_BITIS değerlerini değiştirebilirsin.
-const BASLANGIC = 21;
+const BASLANGIC = 26;
 const DONGU_BASLANGIC = 148;
 const DONGU_BITIS = 153.2;
 
